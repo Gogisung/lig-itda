@@ -92,26 +92,29 @@
                 </template>
               </q-input>
 
-              <!-- 부서명 (선택) -->
+              <!-- 부서명 (필수) -->
               <q-input
                 v-model="form.department"
-                label="부서명 (선택)"
+                label="부서명 *"
                 placeholder="예: 플랫폼개발팀"
                 outlined
                 dense
+                required
               >
                 <template v-slot:prepend>
                   <q-icon name="business" color="indigo-7" />
                 </template>
               </q-input>
 
-              <!-- 연락처 (선택) -->
+              <!-- 연락처 (필수) -->
               <q-input
                 v-model="form.phone"
-                label="연락처 (선택)"
+                label="연락처 *"
                 placeholder="예: 010-1234-5678"
                 outlined
                 dense
+                required
+                :rules="[val => !val || /^01[016789]-\d{3,4}-\d{4}$/.test(val.trim()) || '연락처 형식(예: 010-1234-5678)이 올바르지 않습니다.']"
               >
                 <template v-slot:prepend>
                   <q-icon name="phone" color="indigo-7" />
@@ -186,13 +189,25 @@ const passwordMismatch = computed(() => {
 })
 
 async function handleRegister() {
-  if (!form.value.email || !form.value.password || !form.value.name) {
+  if (
+    !form.value.email ||
+    !form.value.password ||
+    !form.value.name ||
+    !form.value.department ||
+    !form.value.phone
+  ) {
     errorMessage.value = '필수 항목(* 필수 표시)을 모두 입력해 주세요.'
     return
   }
 
   if (!form.value.email.trim().toLowerCase().endsWith('@ligaccuver.com')) {
     errorMessage.value = '사내 이메일(@ligaccuver.com) 계정만 회원가입할 수 있습니다.'
+    return
+  }
+
+  const phoneRegex = /^01[016789]-\d{3,4}-\d{4}$/
+  if (!phoneRegex.test(form.value.phone.trim())) {
+    errorMessage.value = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678)'
     return
   }
 
@@ -209,8 +224,8 @@ async function handleRegister() {
       email: form.value.email.trim(),
       password: form.value.password,
       name: form.value.name.trim(),
-      department: form.value.department ? form.value.department.trim() : null,
-      phone: form.value.phone ? form.value.phone.trim() : null,
+      department: form.value.department.trim(),
+      phone: form.value.phone.trim(),
     })
 
     Notify.create({

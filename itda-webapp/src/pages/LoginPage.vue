@@ -7,7 +7,7 @@
           <div class="bg-indigo-10 text-white q-pa-lg text-center relative-position">
             <div class="q-mb-xs flex flex-center">
               <q-avatar size="56px" color="indigo-9" class="q-mr-xs shadow-3">
-                <q-icon name="handshake" size="36px" color="yellow-5" />
+                <img :src="itdaSvg" style="width: 44px; height: 44px" alt="ITDA Logo" />
               </q-avatar>
             </div>
             <div class="text-h5 text-weight-bolder">ITDA 공유 시스템</div>
@@ -103,6 +103,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Notify } from 'quasar'
 import { useAuthStore } from 'src/stores/auth'
+import itdaSvg from 'src/assets/itda.svg'
 
 const router = useRouter()
 const authStore = useAuthStore()

@@ -12,12 +12,15 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.regex.Pattern;
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AuthService {
 
     private static final String ALLOWED_DOMAIN = "@ligaccuver.com";
+    private static final Pattern PHONE_PATTERN = Pattern.compile("^01[016789]-\\d{3,4}-\\d{4}$");
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
@@ -32,6 +35,15 @@ public class AuthService {
         if (request.getName() == null || request.getName().isBlank()) {
             throw new IllegalArgumentException("이름을 입력해 주세요.");
         }
+        if (request.getDepartment() == null || request.getDepartment().isBlank()) {
+            throw new IllegalArgumentException("부서명을 입력해 주세요.");
+        }
+        if (request.getPhone() == null || request.getPhone().isBlank()) {
+            throw new IllegalArgumentException("연락처를 입력해 주세요.");
+        }
+        if (!PHONE_PATTERN.matcher(request.getPhone().trim()).matches()) {
+            throw new IllegalArgumentException("연락처 형식이 올바르지 않습니다. (예: 010-1234-5678)");
+        }
 
         String email = request.getEmail().trim().toLowerCase();
         if (memberRepository.findByEmail(email).isPresent()) {
@@ -42,8 +54,8 @@ public class AuthService {
                 .email(email)
                 .password(passwordEncoder.encode(request.getPassword()))
                 .name(request.getName().trim())
-                .department(request.getDepartment() != null ? request.getDepartment().trim() : null)
-                .phone(request.getPhone() != null ? request.getPhone().trim() : null)
+                .department(request.getDepartment().trim())
+                .phone(request.getPhone().trim())
                 .role(Role.USER)
                 .build();
 

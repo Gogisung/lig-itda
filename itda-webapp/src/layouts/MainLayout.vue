@@ -9,11 +9,11 @@
           class="flex items-center text-weight-bolder cursor-pointer"
           @click="$router.push('/sharing')"
         >
-          <q-icon name="handshake" size="28px" class="q-mr-sm text-yellow-5" />
-          ITDA 공유 시스템
-          <span class="text-caption text-indigo-2 q-ml-sm font-normal hide-mobile"
-            >사내 물품 공유 & 대여</span
-          >
+          <img :src="itdaSvg" style="width: 28px; height: 28px" class="q-mr-sm" alt="ITDA Logo" />
+          LIG ITDA 공유 시스템
+          <span class="text-caption text-indigo-2 q-ml-sm font-normal hide-mobile">
+            사내 물품 공유 & 대여
+          </span>
         </q-toolbar-title>
 
         <q-space />
@@ -140,6 +140,7 @@ import { ref, computed, provide } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { useAuthStore } from 'src/stores/auth'
+import itdaSvg from 'src/assets/itda.svg'
 
 const $q = useQuasar()
 const router = useRouter()

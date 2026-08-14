@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- 연결 고리 그래디언트 1 (LIG Deep Blue -> Vibrant Violet) -->
+    <linearGradient id="linkGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- 연결 고리 그래디언트 2 (Vibrant Cyan -> Royal Blue) -->
+    <linearGradient id="linkGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <!-- 부드러운 그림자 효과 -->
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- 깔끔한 흰색 둥근 사각형 배경 -->
+  <rect width="512" height="512" rx="112" fill="#FFFFFF" />
+
+  <!-- '잇다(연결)'를 상징하는 뫼비우스/인피니티 루프 심볼 -->
+  <g filter="url(#softShadow)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 왼쪽 루프 (임직원/여가) -->
+    <path fill="none" stroke="url(#linkGrad1)" stroke-width="52" 
+          d="M 220,196 C 145,124 95,205 95,256 C 95,307 145,388 220,316 L 292,244" />
+
+    <!-- 오른쪽 루프 (취향/소통) -->
+    <path fill="none" stroke="url(#linkGrad2)" stroke-width="52" 
+          d="M 292,316 C 367,388 417,307 417,256 C 417,205 367,124 292,196 L 220,268" />
+          
+    <!-- 중앙 연결점 포인트 (상호작용/빛) -->
+    <circle cx="256" cy="256" r="26" fill="#3B82F6" stroke="#FFFFFF" stroke-width="6" />
+  </g>
+</svg>
