@@ -1,4 +1,4 @@
-# Quasar App (itda-webapp)
+# LIG잇다 (ITDA) (itda-webapp)
 
 ## Install the dependencies
 

@@ -1,19 +1,40 @@
 const routes = [
   {
+    path: '/login',
+    name: 'login',
+    component: () => import('src/pages/LoginPage.vue'),
+    meta: { allowAnonymous: true },
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('src/pages/RegisterPage.vue'),
+    meta: { allowAnonymous: true },
+  },
+  {
     path: '/',
-    component: () => import('@/layouts/MainLayout.vue'),
+    component: () => import('src/layouts/MainLayout.vue'),
     children: [
-      { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') }
+      { path: '', redirect: '/sharing' },
+      { path: 'sharing', component: () => import('src/pages/sharing/ShareItemListPage.vue') },
+      { path: 'sharing/new', component: () => import('src/pages/sharing/ShareItemFormPage.vue') },
+      {
+        path: 'sharing/my',
+        component: () => import('src/pages/sharing/MySharingDashboardPage.vue'),
+      },
+      { path: 'sharing/:id', component: () => import('src/pages/sharing/ShareItemDetailPage.vue') },
+      {
+        path: 'sharing/:id/edit',
+        component: () => import('src/pages/sharing/ShareItemFormPage.vue'),
+      },
     ],
   },
 
-  // Always leave this as last one,
-  // but you can also remove it
+  // Always leave this as last one
   {
     path: '/:catchAll(.*)*',
-    component: () => import('@/pages/ErrorNotFound.vue'),
-  }
+    component: () => import('src/pages/ErrorNotFound.vue'),
+  },
 ]
 
 export default routes
