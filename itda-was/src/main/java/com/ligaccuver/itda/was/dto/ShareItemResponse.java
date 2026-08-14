@@ -7,6 +7,7 @@ import com.ligaccuver.itda.was.domain.enums.ItemStatus;
 import lombok.*;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -15,7 +16,7 @@ import java.time.OffsetDateTime;
 @Builder
 public class ShareItemResponse {
     private Long id;
-    private Long ownerId;
+    private UUID ownerId;
     private MemberDto owner;
     private String title;
     private Category category;

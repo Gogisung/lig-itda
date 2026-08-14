@@ -9,11 +9,12 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public interface ShareItemRepository extends JpaRepository<ShareItem, Long> {
 
-    List<ShareItem> findByOwnerIdOrderByCreatedAtDesc(Long ownerId);
+    List<ShareItem> findByOwnerIdOrderByCreatedAtDesc(UUID ownerId);
 
     @Query("SELECT s FROM ShareItem s WHERE " +
            "(:category IS NULL OR s.category = :category) AND " +

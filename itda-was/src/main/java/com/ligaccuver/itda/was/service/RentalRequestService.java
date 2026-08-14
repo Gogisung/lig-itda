@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -26,13 +27,13 @@ public class RentalRequestService {
     private final ShareItemRepository shareItemRepository;
     private final MemberService memberService;
 
-    public List<RentalRequestResponse> getMyRequests(Long requesterId) {
+    public List<RentalRequestResponse> getMyRequests(UUID requesterId) {
         return rentalRequestRepository.findByRequesterIdOrderByCreatedAtDesc(requesterId).stream()
                 .map(this::convertToResponse)
                 .toList();
     }
 
-    public List<RentalRequestResponse> getMyReceivedRequests(Long ownerId) {
+    public List<RentalRequestResponse> getMyReceivedRequests(UUID ownerId) {
         return rentalRequestRepository.findByOwnerIdOrderByCreatedAtDesc(ownerId).stream()
                 .map(this::convertToResponse)
                 .toList();
@@ -45,8 +46,8 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse createRequest(RentalCreateRequest requestDto, Long defaultRequesterId) {
-        Long requesterId = requestDto.getRequesterId() != null ? requestDto.getRequesterId() : defaultRequesterId;
+    public RentalRequestResponse createRequest(RentalCreateRequest requestDto, UUID defaultRequesterId) {
+        UUID requesterId = requestDto.getRequesterId() != null ? requestDto.getRequesterId() : defaultRequesterId;
 
         ShareItem item = shareItemRepository.findById(requestDto.getItemId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 물품을 찾을 수 없습니다. id=" + requestDto.getItemId()));
@@ -74,7 +75,7 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse approveRequest(Long requestId, Long currentUserId) {
+    public RentalRequestResponse approveRequest(Long requestId, UUID currentUserId) {
         RentalRequest request = rentalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("대여 신청 정보를 찾을 수 없습니다. id=" + requestId));
 
@@ -91,7 +92,7 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse rejectRequest(Long requestId, String rejectReason, Long currentUserId) {
+    public RentalRequestResponse rejectRequest(Long requestId, String rejectReason, UUID currentUserId) {
         RentalRequest request = rentalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("대여 신청 정보를 찾을 수 없습니다. id=" + requestId));
 
@@ -109,7 +110,7 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse confirmHandover(Long requestId, Long currentUserId) {
+    public RentalRequestResponse confirmHandover(Long requestId, UUID currentUserId) {
         RentalRequest request = rentalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("대여 신청 정보를 찾을 수 없습니다. id=" + requestId));
 
@@ -124,7 +125,6 @@ public class RentalRequestService {
         request.setStatus(RentalStatus.IN_USE);
         request.setHandoverConfirmedAt(OffsetDateTime.now());
 
-        // Update ShareItem status to RENTED
         ShareItem item = shareItemRepository.findById(request.getItemId()).orElse(null);
         if (item != null) {
             item.setStatus(ItemStatus.RENTED);
@@ -134,7 +134,7 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse requestReturn(Long requestId, Long currentUserId) {
+    public RentalRequestResponse requestReturn(Long requestId, UUID currentUserId) {
         RentalRequest request = rentalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("대여 신청 정보를 찾을 수 없습니다. id=" + requestId));
 
@@ -151,7 +151,7 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse confirmReturn(Long requestId, Long currentUserId) {
+    public RentalRequestResponse confirmReturn(Long requestId, UUID currentUserId) {
         RentalRequest request = rentalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("대여 신청 정보를 찾을 수 없습니다. id=" + requestId));
 
@@ -166,7 +166,6 @@ public class RentalRequestService {
         request.setStatus(RentalStatus.RETURNED);
         request.setReturnedAt(OffsetDateTime.now());
 
-        // Restore ShareItem status to AVAILABLE
         ShareItem item = shareItemRepository.findById(request.getItemId()).orElse(null);
         if (item != null) {
             item.setStatus(ItemStatus.AVAILABLE);
@@ -176,7 +175,7 @@ public class RentalRequestService {
     }
 
     @Transactional
-    public RentalRequestResponse cancelRequest(Long requestId, Long currentUserId) {
+    public RentalRequestResponse cancelRequest(Long requestId, UUID currentUserId) {
         RentalRequest request = rentalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("대여 신청 정보를 찾을 수 없습니다. id=" + requestId));
 

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -38,7 +39,7 @@ public class ShareItemService {
         return convertToResponse(item);
     }
 
-    public List<ShareItemResponse> getMyItems(Long ownerId) {
+    public List<ShareItemResponse> getMyItems(UUID ownerId) {
         List<ShareItem> items = shareItemRepository.findByOwnerIdOrderByCreatedAtDesc(ownerId);
         return items.stream()
                 .map(this::convertToResponse)
@@ -46,8 +47,8 @@ public class ShareItemService {
     }
 
     @Transactional
-    public ShareItemResponse createItem(ShareItemCreateRequest request, Long defaultOwnerId) {
-        Long ownerId = request.getOwnerId() != null ? request.getOwnerId() : defaultOwnerId;
+    public ShareItemResponse createItem(ShareItemCreateRequest request, UUID defaultOwnerId) {
+        UUID ownerId = request.getOwnerId() != null ? request.getOwnerId() : defaultOwnerId;
         if (ownerId == null) {
             throw new IllegalArgumentException("물품 제공자(ownerId) 정보가 유효하지 않습니다.");
         }
@@ -69,7 +70,7 @@ public class ShareItemService {
     }
 
     @Transactional
-    public ShareItemResponse updateItem(Long id, ShareItemUpdateRequest request, Long requesterId) {
+    public ShareItemResponse updateItem(Long id, ShareItemUpdateRequest request, UUID requesterId) {
         ShareItem item = shareItemRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("해당 공유 물품을 찾을 수 없습니다. id=" + id));
 
@@ -90,7 +91,7 @@ public class ShareItemService {
     }
 
     @Transactional
-    public void deleteItem(Long id, Long requesterId) {
+    public void deleteItem(Long id, UUID requesterId) {
         ShareItem item = shareItemRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("해당 공유 물품을 찾을 수 없습니다. id=" + id));
 

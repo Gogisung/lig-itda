@@ -7,6 +7,7 @@ spring:
   sql:
     init:
       mode: always
+      separator: ;;
   datasource:
     url: jdbc:postgresql://10.253.12.54:5432/itda
     username: itda

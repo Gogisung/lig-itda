@@ -6,6 +6,7 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 @Entity
 @Table(name = "rental_requests")
@@ -24,10 +25,10 @@ public class RentalRequest {
     private Long itemId;
 
     @Column(name = "requester_id", nullable = false)
-    private Long requesterId;
+    private UUID requesterId;
 
     @Column(name = "owner_id", nullable = false)
-    private Long ownerId;
+    private UUID ownerId;
 
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;

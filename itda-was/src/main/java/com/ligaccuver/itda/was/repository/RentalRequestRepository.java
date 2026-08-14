@@ -6,17 +6,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public interface RentalRequestRepository extends JpaRepository<RentalRequest, Long> {
 
-    List<RentalRequest> findByRequesterIdOrderByCreatedAtDesc(Long requesterId);
+    List<RentalRequest> findByRequesterIdOrderByCreatedAtDesc(UUID requesterId);
 
-    List<RentalRequest> findByOwnerIdOrderByCreatedAtDesc(Long ownerId);
+    List<RentalRequest> findByOwnerIdOrderByCreatedAtDesc(UUID ownerId);
 
     List<RentalRequest> findByItemIdOrderByCreatedAtDesc(Long itemId);
 
-    List<RentalRequest> findByRequesterIdAndStatus(Long requesterId, RentalStatus status);
+    List<RentalRequest> findByRequesterIdAndStatus(UUID requesterId, RentalStatus status);
 
-    List<RentalRequest> findByOwnerIdAndStatus(Long ownerId, RentalStatus status);
+    List<RentalRequest> findByOwnerIdAndStatus(UUID ownerId, RentalStatus status);
 }

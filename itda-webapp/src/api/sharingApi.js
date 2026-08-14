@@ -1,17 +1,25 @@
 const API_BASE_URL = 'http://localhost:8080/api/v1'
 
+const UUID_REGEX = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
+
 function getEffectiveUserId(userId) {
-  if (userId && userId !== 1) return userId
+  if (userId && UUID_REGEX.test(String(userId))) return String(userId)
   const savedUser = localStorage.getItem('itda_user')
   if (savedUser) {
     try {
       const parsed = JSON.parse(savedUser)
-      if (parsed?.id) return parsed.id
+      if (parsed?.id && UUID_REGEX.test(String(parsed.id))) {
+        return String(parsed.id)
+      } else if (parsed?.id && !UUID_REGEX.test(String(parsed.id))) {
+        localStorage.removeItem('itda_user')
+        localStorage.removeItem('itda_token')
+      }
     } catch {
-      // fallback
+      localStorage.removeItem('itda_user')
+      localStorage.removeItem('itda_token')
     }
   }
-  return userId || 1
+  return null
 }
 
 async function request(endpoint, options = {}, userId) {
@@ -19,8 +27,10 @@ async function request(endpoint, options = {}, userId) {
   const url = `${API_BASE_URL}${endpoint}`
   const headers = {
     'Content-Type': 'application/json',
-    'X-User-Id': String(effectiveUserId),
     ...(options.headers || {}),
+  }
+  if (effectiveUserId) {
+    headers['X-User-Id'] = effectiveUserId
   }
 
   const response = await fetch(url, { ...options, headers })

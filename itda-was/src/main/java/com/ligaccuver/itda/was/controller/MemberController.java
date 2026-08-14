@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/members")
@@ -21,7 +22,7 @@ public class MemberController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MemberDto> getMemberById(@PathVariable Long id) {
+    public ResponseEntity<MemberDto> getMemberById(@PathVariable UUID id) {
         MemberDto member = memberService.getMemberById(id);
         if (member == null) {
             return ResponseEntity.notFound().build();
@@ -31,8 +32,11 @@ public class MemberController {
 
     @GetMapping("/me")
     public ResponseEntity<MemberDto> getCurrentMember(
-            @RequestHeader(value = "X-User-Id", defaultValue = "1") Long userId
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
     ) {
+        if (userId == null) {
+            return ResponseEntity.badRequest().build();
+        }
         MemberDto member = memberService.getMemberById(userId);
         return ResponseEntity.ok(member);
     }

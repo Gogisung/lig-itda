@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/share-items")
@@ -19,9 +20,6 @@ public class ShareItemController {
 
     private final ShareItemService shareItemService;
 
-    /**
-     * 공유 물품 목록 조회 (검색 및 카테고리/상태 필터링)
-     */
     @GetMapping
     public ResponseEntity<List<ShareItemResponse>> getItems(
             @RequestParam(required = false) Category category,
@@ -32,58 +30,43 @@ public class ShareItemController {
         return ResponseEntity.ok(items);
     }
 
-    /**
-     * 공유 물품 상세 조회
-     */
     @GetMapping("/{id}")
     public ResponseEntity<ShareItemResponse> getItemDetail(@PathVariable Long id) {
         ShareItemResponse item = shareItemService.getItemDetail(id);
         return ResponseEntity.ok(item);
     }
 
-    /**
-     * 내가 등록한 물품 목록 조회
-     */
     @GetMapping("/my")
     public ResponseEntity<List<ShareItemResponse>> getMyItems(
-            @RequestHeader(value = "X-User-Id", defaultValue = "1") Long userId
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
     ) {
         List<ShareItemResponse> items = shareItemService.getMyItems(userId);
         return ResponseEntity.ok(items);
     }
 
-    /**
-     * 신규 물품 등록
-     */
     @PostMapping
     public ResponseEntity<ShareItemResponse> createItem(
             @RequestBody ShareItemCreateRequest request,
-            @RequestHeader(value = "X-User-Id", defaultValue = "1") Long userId
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
     ) {
         ShareItemResponse created = shareItemService.createItem(request, userId);
         return ResponseEntity.ok(created);
     }
 
-    /**
-     * 물품 정보 수정
-     */
     @PutMapping("/{id}")
     public ResponseEntity<ShareItemResponse> updateItem(
             @PathVariable Long id,
             @RequestBody ShareItemUpdateRequest request,
-            @RequestHeader(value = "X-User-Id", defaultValue = "1") Long userId
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
     ) {
         ShareItemResponse updated = shareItemService.updateItem(id, request, userId);
         return ResponseEntity.ok(updated);
     }
 
-    /**
-     * 물품 삭제/숨김 처리
-     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteItem(
             @PathVariable Long id,
-            @RequestHeader(value = "X-User-Id", defaultValue = "1") Long userId
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
     ) {
         shareItemService.deleteItem(id, userId);
         return ResponseEntity.noContent().build();

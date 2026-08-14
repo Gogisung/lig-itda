@@ -1,8 +1,29 @@
 import { ref, computed } from 'vue'
 import { sharingApi } from 'src/api/sharingApi'
 
-const user = ref(JSON.parse(localStorage.getItem('itda_user') || 'null'))
-const token = ref(localStorage.getItem('itda_token') || null)
+const UUID_REGEX = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
+
+function getSavedUser() {
+  const raw = localStorage.getItem('itda_user')
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw)
+    if (parsed?.id && UUID_REGEX.test(String(parsed.id))) {
+      return parsed
+    } else {
+      localStorage.removeItem('itda_user')
+      localStorage.removeItem('itda_token')
+      return null
+    }
+  } catch {
+    localStorage.removeItem('itda_user')
+    localStorage.removeItem('itda_token')
+    return null
+  }
+}
+
+const user = ref(getSavedUser())
+const token = ref(user.value ? localStorage.getItem('itda_token') : null)
 
 export function useAuthStore() {
   const isLoggedIn = computed(() => !!user.value)

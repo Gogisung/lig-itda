@@ -4,6 +4,8 @@ import com.ligaccuver.itda.was.domain.enums.Category;
 import com.ligaccuver.itda.was.domain.enums.ItemCondition;
 import lombok.*;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,5 +19,5 @@ public class ShareItemCreateRequest {
     private String location;
     private Integer maxRentalDays;
     private String imageUrls;
-    private Long ownerId; // Optional if passed via auth or query param
+    private UUID ownerId;
 }

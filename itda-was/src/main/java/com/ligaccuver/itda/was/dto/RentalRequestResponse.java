@@ -6,6 +6,7 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -16,9 +17,9 @@ public class RentalRequestResponse {
     private Long id;
     private Long itemId;
     private ShareItemResponse item;
-    private Long requesterId;
+    private UUID requesterId;
     private MemberDto requester;
-    private Long ownerId;
+    private UUID ownerId;
     private MemberDto owner;
     private LocalDate startDate;
     private LocalDate endDate;

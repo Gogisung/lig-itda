@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -16,7 +17,8 @@ public class MemberService {
 
     private final MemberRepository memberRepository;
 
-    public MemberDto getMemberById(Long id) {
+    public MemberDto getMemberById(UUID id) {
+        if (id == null) return null;
         return memberRepository.findById(id)
                 .map(MemberDto::fromEntity)
                 .orElse(null);
