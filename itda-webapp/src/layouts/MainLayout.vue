@@ -10,7 +10,7 @@
           @click="$router.push('/sharing')"
         >
           <img :src="itdaSvg" style="width: 28px; height: 28px" class="q-mr-sm" alt="ITDA Logo" />
-          LIG ITDA 공유 시스템
+          LIG아큐버 잇다(ITDA) 공유 시스템
           <span class="text-caption text-indigo-2 q-ml-sm font-normal hide-mobile">
             사내 물품 공유 & 대여
           </span>

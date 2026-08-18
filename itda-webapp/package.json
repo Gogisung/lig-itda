@@ -2,7 +2,7 @@
   "name": "itda-webapp",
   "version": "0.0.1",
   "description": "A Quasar Project",
-  "productName": "LIG잇다 (ITDA)",
+  "productName": "LIG아큐버 잇다(ITDA)",
   "author": "고기성 <gisung.go@innowireless.com>",
   "type": "module",
   "private": true,

@@ -10,7 +10,7 @@
                 <img :src="itdaSvg" style="width: 44px; height: 44px" alt="ITDA Logo" />
               </q-avatar>
             </div>
-            <div class="text-h5 text-weight-bolder">ITDA 공유 시스템</div>
+            <div class="text-h5 text-weight-bolder">LIG아큐버 잇다(ITDA) 공유 시스템</div>
             <div class="text-subtitle2 text-indigo-2 q-mt-xs font-normal">
               사내 물품 공유 & 대여 플랫폼
             </div>

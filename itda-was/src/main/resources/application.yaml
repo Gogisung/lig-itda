@@ -10,6 +10,7 @@ spring:
       separator: ;;
   datasource:
     url: jdbc:postgresql://10.253.12.54:5432/itda
+#    url: jdbc:postgresql://localhost:5432/itda
     username: itda
     password: accuver1234!
     driver-class-name: org.postgresql.Driver
