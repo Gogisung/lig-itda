@@ -21,7 +21,7 @@
 
       <q-separator class="q-mb-lg" />
 
-      <q-form @submit="onSubmit" class="q-gutter-md">
+      <q-form @submit="onSubmit" class="q-gutter-y-md">
         <!-- Title -->
         <q-input
           v-model="form.title"
@@ -66,7 +66,7 @@
         </div>
 
         <!-- Location & Max Rental Days -->
-        <div class="row q-col-gutter-md">
+        <div class="row q-col-gutter-md q-mt-md">
           <div class="col-12 col-sm-8">
             <q-input
               v-model="form.location"
