@@ -24,15 +24,19 @@ public class ShareItemController {
     public ResponseEntity<List<ShareItemResponse>> getItems(
             @RequestParam(required = false) Category category,
             @RequestParam(required = false) ItemStatus status,
-            @RequestParam(required = false) String keyword
+            @RequestParam(required = false) String keyword,
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
     ) {
-        List<ShareItemResponse> items = shareItemService.searchItems(category, status, keyword);
+        List<ShareItemResponse> items = shareItemService.searchItems(category, status, keyword, userId);
         return ResponseEntity.ok(items);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ShareItemResponse> getItemDetail(@PathVariable Long id) {
-        ShareItemResponse item = shareItemService.getItemDetail(id);
+    public ResponseEntity<ShareItemResponse> getItemDetail(
+            @PathVariable Long id,
+            @RequestHeader(value = "X-User-Id", required = false) UUID userId
+    ) {
+        ShareItemResponse item = shareItemService.getItemDetail(id, userId);
         return ResponseEntity.ok(item);
     }
 

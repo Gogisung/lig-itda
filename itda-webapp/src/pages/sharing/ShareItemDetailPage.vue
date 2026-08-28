@@ -100,29 +100,34 @@
 
           <!-- Action Buttons -->
           <div class="row q-gutter-sm">
-            <template v-if="isOwner">
-              <q-btn
-                label="물품 정보 수정"
-                icon="edit"
-                color="secondary"
-                unelevated
-                class="col"
-                :to="`/sharing/${item.id}/edit`"
-              />
-              <q-btn label="삭제" icon="delete" color="negative" flat @click="onDelete" />
-            </template>
-            <template v-else>
-              <q-btn
-                label="대여 신청하기"
-                icon="handshake"
-                color="primary"
-                unelevated
-                size="lg"
-                class="col text-weight-bold"
-                :disable="item.status !== 'AVAILABLE'"
-                @click="showRequestModal = true"
-              />
-            </template>
+            <q-btn
+              v-if="isOwner"
+              label="물품 정보 수정"
+              icon="edit"
+              color="secondary"
+              unelevated
+              class="col"
+              :to="`/sharing/${item.id}/edit`"
+            />
+            <q-btn
+              v-if="!isOwner"
+              label="대여 신청하기"
+              icon="handshake"
+              color="primary"
+              unelevated
+              size="lg"
+              class="col text-weight-bold"
+              :disable="item.status !== 'AVAILABLE'"
+              @click="showRequestModal = true"
+            />
+            <q-btn
+              v-if="isOwner || isAdmin"
+              label="삭제"
+              icon="delete"
+              color="negative"
+              flat
+              @click="onDelete"
+            />
           </div>
         </q-card>
       </div>
@@ -143,24 +148,28 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { sharingApi } from 'src/api/sharingApi'
+import { useAuthStore } from 'src/stores/auth'
 import RentalRequestModal from 'src/components/sharing/RentalRequestModal.vue'
 import { useQuasar } from 'quasar'
 
 const route = useRoute()
 const router = useRouter()
 const $q = useQuasar()
+const authStore = useAuthStore()
 
 const item = ref(null)
 const loading = ref(true)
 const submitting = ref(false)
 const showRequestModal = ref(false)
 
-const currentUserId = ref(1) // Default current user
 const defaultImage =
   'https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&w=600&q=80'
 
+const isAdmin = computed(() => authStore.isAdmin.value)
+const currentUserId = computed(() => authStore.user.value?.id)
+
 const isOwner = computed(() => {
-  return item.value && item.value.ownerId === currentUserId.value
+  return item.value && currentUserId.value && item.value.ownerId === currentUserId.value
 })
 
 async function loadDetail() {
@@ -170,7 +179,7 @@ async function loadDetail() {
     item.value = await sharingApi.getShareItemDetail(itemId)
   } catch (err) {
     console.error('Failed to load item detail:', err)
-    $q.notify({ type: 'negative', message: '물품 정보를 불러오는데 실패했습니다.' })
+    $q.notify({ type: 'negative', message: err.message || '물품 정보를 불러오는데 실패했습니다.' })
   } finally {
     loading.value = false
   }
